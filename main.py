@@ -685,8 +685,8 @@ class HesapMakinesiApp(App):
     
     def build(self):
         Window.clearcolor=self.arka_plan_renk
-        self.tik_sesi=SoundLoader.load("ding.mp3" )
-        self.muzik=SoundLoader.load("arkaplan.mp3")
+        self.tik_sesi=SoundLoader.load("Ding.mp3" )
+        self.muzik=SoundLoader.load("Arkaplan.mp3")
         
         sm = ScreenManager()
         sm.add_widget(HesapEkrani(name="hesap"))
