@@ -31,6 +31,11 @@ class HesapEkrani(Screen):
        ekran=BoxLayout(orientation="vertical") 
        
        self.etiket=Label(text="0",font_size="20sp",size_hint=(1,0.40),color=(1,1,1,1))
+       self.etiket.bind(size=self.etiket.setter("text_size"))
+       self.etiket.halign = "center"
+       self.etiket.valign = "middle"
+       self.etiket.padding = (dp(12), 0)
+       self.etiket.bind(text=lambda l, t: setattr(l, "font_size", "14sp" if len(t) > 40 else "20sp"))
        
        yatay1=BoxLayout(orientation="horizontal",size_hint=(1,0.10))
        
@@ -185,8 +190,10 @@ class HesapEkrani(Screen):
    def ara_hesapla(self):
         try:
              suanki = float(self.etiket.text)
+             
         except ValueError:
               return False
+              
         if self.islem == "+" and not self.ikinci_sayi:
             self.ilk_sayi = float(self.ilk_sayi) + suanki
         elif self.islem == "-" and not self.ikinci_sayi:
@@ -252,7 +259,7 @@ class HesapEkrani(Screen):
             self.etiket.text = "Geçmiş boş"
         else:
             son_islemler = self.gecmis[-2:]
-            self.etiket.text = "\n".join(str(x) for x in son_islemler)
+            self.etiket.text = "\n\n".join(str(x) for x in son_islemler)
             self.etiket.color=(0.75,0.75,0.75,1)
         self.ikinci_sayi = True
         
@@ -475,7 +482,7 @@ class HesapEkrani(Screen):
 
             sonuc = math.factorial(int(sayi))
             if sonuc>=100**50:
-                self.etiket.font_size="10sp"    
+                self.etiket.font_size="5sp"    
             else:
                 self.etiket.font_size="20sp"   
                  
@@ -685,8 +692,8 @@ class HesapMakinesiApp(App):
     
     def build(self):
         Window.clearcolor=self.arka_plan_renk
-        self.tik_sesi=SoundLoader.load("Ding.mp3" )
-        self.muzik=SoundLoader.load("Arkaplan.mp3")
+        self.tik_sesi=SoundLoader.load("ding.mp3" )
+        self.muzik=SoundLoader.load("arkaplan.mp3")
         
         sm = ScreenManager()
         sm.add_widget(HesapEkrani(name="hesap"))
